@@ -1,5 +1,5 @@
 from .polynomial import Polynomial
-from field import FieldElement
+from ..field.finitefield import FieldElement
 
 def lagrange_basis(i, n):
     num = Polynomial ([FieldElement(1)])
@@ -8,7 +8,7 @@ def lagrange_basis(i, n):
     for j in range (1, n+1):
         if j==1:
             continue
-        num=num*Polynomial ([-FieldElement (j), FieldElement(1)])
+        num=num*Polynomial ([FieldElement (j), FieldElement(1)])
         den*=FieldElement(i-j)
 
         inv=FieldElement(1)/den
