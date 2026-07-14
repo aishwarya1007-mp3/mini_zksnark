@@ -1,3 +1,4 @@
+from r1cs.constraint import Constraint
 def mul_circuit(r1cs, x, y, z):
     A={
         x:1
@@ -11,4 +12,5 @@ def mul_circuit(r1cs, x, y, z):
         z:1
     }
 
-    r1cs.add_constraint(A, B, C)
+    constraint = Constraint (A, B, C)
+    r1cs.add_constraint(constraint)

@@ -1,9 +1,9 @@
 from .lagrange import lagrange_basis
 from .polynomial import Polynomial
-from field import FieldElement
+from ..field.finitefield import FieldElement
 
 
-def build_qap(r1cs):
+def prove(r1cs):
     m = len(r1cs.constraints)
     n = len(r1cs.witness)
 

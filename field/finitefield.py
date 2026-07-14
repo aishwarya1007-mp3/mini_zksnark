@@ -13,11 +13,21 @@ class FieldElement:
     # ----Helpers----
 
     def check_same_field(self, other):
-        if self.p!=other.p:
+         if not isinstance (other, FieldElement):
+            raise TypeError ("Operation requires another FieldElement ")
+         if self.p!=other.p:
             raise ValueError (" Cannot Operate on elements from different field! ")
-        if not isinstance (other, FieldElement):
-            raise ValueError ("Operation requires another FieldElement ")
+       
         
+    @staticmethod
+    def random_element():
+        return FieldElement(
+            random.randint(
+                0,
+                default_prime - 1
+        )
+    )
+
     # ----Arithmetic operations-----
 
     def __add__(self, other):
@@ -39,21 +49,47 @@ class FieldElement:
         inv= pow(other.value, -1, self.p)
         return FieldElement (self.value * inv, self.p)
     
-    def neg(self):
-        return FieldElement (-self.value, self.p)
+    def __neg__(self):
+        return FieldElement(
+            -self.value,
+            self.p
+    )
     
-    def __pow__(self, other):
+    def __pow__(self, exponent):
+        return FieldElement(
+            pow(self.value, exponent, self.p),
+            self.p
+    )        
+
+    def inverse(self):
+        if self.value == 0:
+            raise ZeroDivisionError(
+                "Zero has no multiplicative inverse"
+        )
+
+        return FieldElement(
+            pow(self.value, -1, self.p),
+            self.p
+    )
+    
+    def __rmul__(self, other):
+        if isinstance(other, int):
+            return FieldElement(
+                other * self.value,
+                self.p
+            )
+        return NotImplemented     
+            
+    def __radd__(self, other):
+        if isinstance(other, int):
+            return FieldElement(
+                other + self.value,
+                self.p
+            )
+
+        return NotImplemented
         
-
-        
-
-
-
-
-
-    def inverse(self, other):
-
-        
+           
     #----comparisons-----
 
     def __eq__ (self, other):
@@ -62,5 +98,6 @@ class FieldElement:
             and self.value==other.value
             and self.p==other.p
         )
-    
-    #
+
+    def __repr__ (self):
+        return f"FieldElement({self.value})"

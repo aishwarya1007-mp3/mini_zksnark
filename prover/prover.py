@@ -1,16 +1,18 @@
 import random
-from field import FieldElement
-from qap.qap_builder import build_qap
+from field.finitefield import FieldElement
+#from ..qap.qap_builder import prove
 
-def prove (r1cS):
-    A_polys, B_polys, C_polys, Z= build_qap(r1cs)
+
+def prove (r1cs):
+    A_polys, B_polys, C_polys, Z= prove(r1cs)
     s=FieldElement(random.randint(2,100))
 
-    A_s=sum(p.eval(s) * w for p, w in zip(A_polys, r1cs.witness))
-    B_s=sum(p.eval(s) * w for p, w in zip(B_polys, r1cs.witness))
-    C_s=sum(p.eval(s) * w for p, w in zip(C_polys, r1cs,witness))
+    A_s=sum((p.eval(s) * w for p, w in zip(A_polys, r1cs.witness)), FieldElement(0))
+    B_s=sum((p.eval(s) * w for p, w in zip(B_polys, r1cs.witness)), FieldElement(0))
+    C_s=sum((p.eval(s) * w for p, w in zip(C_polys, r1cs.witness)), FieldElement(0))
 
     H_s= (A_s * B_s - C_s)/Z.eval(s)
+
 
     return {
         "s": s,
@@ -20,3 +22,5 @@ def prove (r1cS):
         "H_s": H_s,
         "Z_s": Z.eval(s),
     }
+
+

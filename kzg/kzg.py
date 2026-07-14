@@ -5,7 +5,7 @@ from py_ecc.bls12_381 import (
     neg
 )
 
-from polynomial import Polynomial
+from qap.polynomial import Polynomial
 from pairing_util import verify_kzg_pairing
 
 
@@ -15,22 +15,41 @@ class KZG:
         self.srs = srs
 
     def commit(self, polynomial):
+
+        if not isinstance(polynomial, Polynomial):
+            raise TypeError("Expected a Polynomial")
+
+        if not polynomial.coeffs:
+            raise ValueError("Polynomial cannot be empty")
+
+        if len(polynomial.coeffs) > len(self.srs["g1_powers"]):
+            raise ValueError(
+                "Polynomial degree exceeds SRS size"
+            )
+
         commitment = None
 
         for coeff, g1_power in zip(
             polynomial.coeffs,
             self.srs["g1_powers"]
         ):
-            term = multiply(g1_power, coeff.value)
+            term = multiply(
+                g1_power,
+                coeff.value
+            )
 
             if commitment is None:
                 commitment = term
             else:
-                commitment = add(commitment, term)
+                commitment = add(
+                    commitment,
+                    term
+                )
 
         return commitment
 
     def open(self, polynomial, z):
+
         y = polynomial.eval(z)
 
         numerator = polynomial - Polynomial([y])
@@ -41,8 +60,18 @@ class KZG:
 
         return y, proof
 
-    def verify(self, commitment, z, y, proof):
-        y_g1 = multiply(G1, y.value)
+    def verify(
+        self,
+        commitment,
+        z,
+        y,
+        proof
+    ):
+
+        y_g1 = multiply(
+            G1,
+            y.value
+        )
 
         commitment_minus_value = add(
             commitment,

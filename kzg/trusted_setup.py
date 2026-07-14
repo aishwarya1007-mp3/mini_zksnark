@@ -2,7 +2,7 @@ import random
 import secrets
 
 from py_ecc.bls12_381 import G1, G2, add, multiply, curve_order
-from ..field.finitefield import FieldElement 
+from field.finitefield import FieldElement 
 
 class KZGSetup:
     def __init__ (self, maxdegree):
@@ -30,9 +30,9 @@ class KZGSetup:
             "g2_s": g2_s
         }
 
-    def generate_srs(self, maxdegree):
-        setup=KZGSetup(maxdegree)
-        return setup.srs
+def generate_srs(self, maxdegree):
+    setup=KZGSetup(maxdegree)
+    return setup.srs
 
 
 

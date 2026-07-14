@@ -1,4 +1,4 @@
-from field.field_element import FieldElement
+from field.finitefield import FieldElement
 
 class LinearCombination: 
     def __init__(self):
@@ -9,8 +9,6 @@ class LinearCombination:
             raise ValueError ("Coefficient must be a Field Element")
         self.terms[var.index]=self.terms.get(var.index, FieldElement(0, coeff.p)) + coeff 
         return self
-
-    #once again revaluate this method before moving to part 3
 
     def evaluate(self, witness):
         total= FieldElement(0, witness[0].p)
