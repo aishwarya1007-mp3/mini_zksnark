@@ -1,4 +1,4 @@
-from polynomial import Polynomial
+from qap.polynomial import Polynomial
 from field.finitefield import FieldElement
 
 def lagrange_basis(i, n):

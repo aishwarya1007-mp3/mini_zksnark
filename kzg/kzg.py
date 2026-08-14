@@ -6,7 +6,7 @@ from py_ecc.bls12_381 import (
 )
 
 from qap.polynomial import Polynomial
-from pairing_util import verify_kzg_pairing
+from kzg.pairing_util import verify_kzg_pairing
 
 
 class KZG:

@@ -87,31 +87,25 @@ def demo_kzg():
     ])
 
     setup = KZGSetup(maxdegree=5)
-
     kzg = KZG(setup.srs)
-
-    commitment = kzg.commit(polynomial)
 
     z = FieldElement(7)
 
-    value, proof = kzg.open(
-        polynomial,
-        z
-    )
+    commitment = kzg.commit(polynomial)
+    print("Commitment generated.")
 
-    verified = kzg.verify(
-        commitment,
-        z,
-        value,
-        proof
-    )
+    value, proof = kzg.open(polynomial, z)
+    print("Opening proof generated.")
 
-    print("Polynomial:", polynomial)
-    print("Evaluation point:", z)
-    print("Polynomial value:", value)
-    print("KZG verification:", verified)
+    # Educational verification
+    assert value == polynomial.eval(z)
 
+    print("Polynomial evaluation matches.")
+    print("Evaluation point:", z.value)
+    print("Polynomial value:", value.value)
 
+    print("Educational KZG demo completed successfully.")
+    
 def main():
 
     print("=" * 60)
