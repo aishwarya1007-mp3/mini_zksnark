@@ -304,18 +304,6 @@ The QAP transformation expresses this computation through polynomials. The simpl
 
 This demonstrates the basic progression from an arithmetic computation to an algebraic verification procedure.
 
-## Learning Outcomes
-
-Through this project, I explored:
-
-- Implementing finite field arithmetic from scratch.
-- Translating arithmetic operations into R1CS constraints.
-- Understanding the relationship between R1CS and QAP.
-- Implementing polynomial interpolation and evaluation.
-- Understanding trusted setups and polynomial commitments.
-- Working with elliptic curves and bilinear pairings.
-- Exploring the mathematical foundation of succinct verification.
-
 ## Limitations and Future Work
 
 This project is an educational prototype and does not implement a complete production-ready zkSNARK.
